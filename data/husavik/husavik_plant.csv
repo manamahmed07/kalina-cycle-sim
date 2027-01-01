@@ -1,0 +1,31 @@
+key,value,unit,kind,source,locator
+brine_flow,90,kg/s,design,D1,p. 75 and p. 77
+brine_T_in,124,degC,design,D1,p. 75 and p. 77
+brine_T_out,80,degC,design,D2,p. 715
+cooling_water_T_in,5,degC,design,D1,p. 77
+basic_solution_nh3,82.1,mass %,design,D1,p. 75
+feed_pump_discharge_P,35.17,bar-a,design,D1,p. 75
+evaporator_inlet_T,68.4,degC,design,D1,p. 75
+separator_T,121.2,degC,design,D1,p. 75
+separator_vapour_quality,73.8,%,design,D1,p. 75
+separator_vapour_nh3,94.6,mass %,design,D1,p. 75
+turbine_inlet_P,32.5,bar-a,design,D1,p. 75
+separator_liquid_nh3,47.2,mass %,design,D1,p. 76
+turbine_outlet_P,5.6,bar-a,design,D1,p. 76
+mixed_stream_wetness,29.4,%,design,D1,p. 76
+evaporator_duty,16.5,MW thermal,design,D1,p. 78
+evaporator_approach,2.8,K,design,D1,p. 78
+condenser_duty,14.3,MW thermal,design,D1,p. 79
+gross_power,2130,kW,design,D1,p. 77
+net_power,2030,kW,design,D1,p. 77
+condenser_outlet_P,5.4,bar-a,operating description,D2,p. 716
+condenser_outlet_T,12.4,degC,operating description,D2,p. 716
+lean_liquid_T_after_HT_recuperator,48,degC,operating description,D2,p. 716
+turbine_exhaust_T,60,degC,operating description,D2,p. 716
+mixed_stream_T_after_LT_recuperator,38,degC,operating description,D2,p. 716
+test_2001_11_28_brine_T_in,122,degC,measured,D2,Table 1 p. 718
+test_2001_11_28_gross_power,1823,kW,measured,D2,Table 1 p. 718
+test_2001_11_28_net_power,1696,kW,measured,D2,Table 1 p. 718
+test_2001_11_29_brine_T_in,121,degC,measured,D2,Table 1 p. 718
+test_2001_11_29_gross_power,1836,kW,measured,D2,Table 1 p. 718
+test_2001_11_29_net_power,1709,kW,measured,D2,Table 1 p. 718

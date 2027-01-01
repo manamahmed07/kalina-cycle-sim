@@ -142,7 +142,7 @@ Second-law efficiency is net power divided by the source exergy
 
 ## Validation
 
-All of the following are automated in `tests/` (78 tests).
+All of the following are automated in `tests/` (85 tests).
 
 Pure-component limits of the mixture model against reference equations of
 state (values computed with CoolProp 8.2 and hard-coded in the tests):
@@ -182,7 +182,61 @@ entropy generation in every component; thermal efficiency below the Carnot
 limit; recuperator approach temperatures respected; evaporator pinch respected
 along the whole profile.
 
-The cycle model has not been compared against measured plant data.
+### Comparison with a real plant (Husavik, Iceland)
+
+`examples/real_case.py` runs the model at the published design point of the
+2 MW Husavik Kalina geothermal plant and against its November 2001 performance
+test. Values and page references are in `data/husavik/husavik_plant.csv`;
+sources are in `data/SOURCES.md` (Leibowitz and Mlcak 1999; Mlcak et al. 2002).
+
+Taken from the papers: 82.1 % NH3, separator at 32.5 bar-a and 121.2 C,
+condenser outlet 12.4 C, evaporator duty 16.5 MW. Assumed, because the papers
+do not state them: pump efficiency 0.70, generator efficiency 0.96, 5 K
+recuperator approach, no pressure drops. No turbine efficiency is published.
+
+Design point, with the turbine isentropic efficiency left at the package
+default of 0.85 and with the value that reproduces the design gross power
+(0.706):
+
+| Quantity | Published | Computed, 0.85 | Computed, 0.706 |
+|---|---|---|---|
+| Condenser outlet pressure [bar-a] | 5.4 | 5.5 | 5.5 |
+| Separator vapour quality [%] | 73.8 | 69.4 | 69.4 |
+| Separator vapour NH3 [mass %] | 94.6 | 96.5 | 96.5 |
+| Separator liquid NH3 [mass %] | 47.2 | 49.4 | 49.4 |
+| Evaporator inlet temperature [C] | 68.4 | 61.9 | 63.9 |
+| Lean liquid after HT recuperator [C] | 48 | 43.9 | 46.9 |
+| Turbine exhaust temperature [C] | 60 | 42.5 | 49.6 |
+| Mixed stream after LT recuperator [C] | 38 | 33.7 | 34.9 |
+| Condenser duty [MW] | 14.3 | 13.9 | 14.4 |
+| Gross electrical power [kW] | 2130 | 2540 (+19 %) | 2130 (fitted) |
+
+November 2001 test, gross power predicted with the fitted turbine efficiency
+(separator temperature taken as brine inlet minus the 2.8 K design approach):
+
+| Test | Brine inlet | Measured gross | Predicted gross | Difference |
+|---|---|---|---|---|
+| 28 Nov 2001 | 122 C | 1823 kW | 2015 kW | +10.5 % |
+| 29 Nov 2001 | 121 C | 1836 kW | 1958 kW | +6.6 % |
+
+Reading the result honestly:
+
+- The condenser pressure, which comes straight from the property model, is
+  within 2.3 % of the plant value.
+- The separator split is 4 points of vapour quality low and about 2 points of
+  ammonia fraction high in both phases, in line with the bubble-point deviation
+  of the property correlation quantified above.
+- With the default turbine efficiency the model over-predicts the design gross
+  power by 19 %. Matching it needs an isentropic efficiency of about 0.71. The
+  design paper gives the turbine velocity ratio (U/C = 0.38) but no efficiency,
+  so this value is a fit, not a validation. Once it is fixed, the condenser
+  duty agrees within 0.5 % and the recuperator outlet temperatures within
+  1 to 5 K, but the turbine exhaust is still about 10 K colder than reported.
+- The fitted model over-predicts the tested gross output by 7 to 11 %. The
+  plant report attributes part of the tested shortfall to turbine wear after
+  15 months; the model has no wear, pressure drops or heat losses.
+- Test bounds in `tests/test_real_data.py` were set after seeing these
+  differences. They are regression guards, not accuracy claims.
 
 ## Limitations
 
@@ -192,7 +246,9 @@ The cycle model has not been compared against measured plant data.
   temperature is 1.9 K off at 80 bar). Do not use near the critical region.
 - The vapour phase is an ideal solution of the pure vapours.
 - No transport properties, so no heat-exchanger sizing (areas, pressure drops).
-- No pressure drops, heat losses or off-design component maps.
+- No pressure drops, heat losses or off-design component maps. Against the
+  Husavik plant this shows as over-predicted power unless the turbine
+  efficiency is fitted (see Validation).
 - One cycle layout. Multi-pressure and distillation-condensation (DCSS)
   configurations are not modelled.
 - The sweep is a grid evaluation, not a gradient-based optimiser.
@@ -204,6 +260,12 @@ The cycle model has not been compared against measured plant data.
   International Journal of Refrigeration 7 (1984).
 - O. M. Ibrahim and S. A. Klein, "Thermodynamic properties of ammonia-water
   mixtures", ASHRAE Transactions 99 (1993).
+- H. M. Leibowitz and H. A. Mlcak, "Design of a 2 MW Kalina Cycle Binary Module
+  for Installation in Husavik, Iceland", Geothermal Resources Council
+  Transactions 23 (1999).
+- H. Mlcak, M. Mirolli, H. Hjartarson and M. Ralph, "Notes from the North: A
+  Report on the Debut Year of the 2 MW Kalina Cycle Geothermal Power Plant in
+  Husavik, Iceland", Geothermal Resources Council Transactions 26 (2002).
 - F. Xu and D. Y. Goswami, "Thermodynamic properties of ammonia-water mixtures
   for power-cycle applications", Energy 24 (1999).
 - R. Tillner-Roth and D. G. Friend, "A Helmholtz free energy formulation of the
