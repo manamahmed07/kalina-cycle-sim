@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "kalina-cycle-sim: ammonia-water Kalina cycle simulator"
+authors:
+  - family-names: Ahmed
+    given-names: Manam
+version: 0.1.0
+license: MIT

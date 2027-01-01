@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kalina-cycle-sim"
+version = "0.1.0"
+description = "Ammonia-water Kalina cycle simulator for low-grade waste-heat and geothermal power"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manam Ahmed" }]
+keywords = ["kalina cycle", "ammonia-water", "waste heat recovery", "thermodynamics", "low-grade heat"]
+dependencies = ["scipy>=1.10"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+plot = ["matplotlib"]
+
+[project.scripts]
+kalina-sim = "kalinasim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
